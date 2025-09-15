@@ -2,10 +2,6 @@ import { Injectable, Logger } from "@nestjs/common";
 import { ListScenarioRepositry } from "../repository/list-scenario.repository";
 
 
-
-
-
-
 @Injectable()
 export class ListScenarioUseCase {
     constructor(
