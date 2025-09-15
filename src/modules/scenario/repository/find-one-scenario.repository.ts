@@ -1,12 +1,14 @@
 import { Injectable } from "@nestjs/common";
 import { PrismaService } from "src/shared/databases/prisma.database";
 
-@Injectable()
-export class FindOneScenarioRepository {
-    constructor (private readonly prisma: PrismaService){}
 
-    async execute(id:string) {
-        const scenario = await this.prisma.scenario.findUnique(id)
-        return scenario;
+@Injectable()
+export class findOneScenarioReposiory {
+    constructor(private readonly prisma: PrismaService) {}
+
+    async findOne(id:string) {
+     return  this.prisma.scenario.findUnique({
+        where:{id}
+     })
     }
 }
